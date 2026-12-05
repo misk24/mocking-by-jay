@@ -1,2 +1,2 @@
-export { BookArtist } from "./book-artist";
+export { ArtistBookingForm } from "./artist-booking-form";
 

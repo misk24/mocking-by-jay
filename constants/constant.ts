@@ -1,10 +1,10 @@
-import { NavigationProps, SocialProps } from "@/types/type";
+import { ButtonProps, SocialProps } from "@/types/type";
 
 export const logo: string = "Mocking By Jay";
 export const footSub: string = "Independent. Urban. Chill.";
 export const copy: string = "Mocking by Jay. All rights reserved.";
 
-export const navigations: NavigationProps[] = [
+export const navigations: ButtonProps[] = [
   { label: "Book Artist", href: "/booking/artist" },
   { label: "Book Studio", href: "/booking/studio" },
 ];

@@ -8,7 +8,7 @@ export const contactSection: ContactSectionProps = {
 export const contacts: ContactProps = {
   title: "Contact Info",
   contacts: [
-    { icon: Mail, label: "info@mockingbyjay.com" },
+    { icon: Mail, label: "info@mockingbyjay.com", href: "mailto:info@mockingbyjay.com" },
     { icon: Phone, label: "+1 (555) RAP-MGMT" },
     { icon: MapPin, label: "Los Angeles, CA" },
   ],

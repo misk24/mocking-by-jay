@@ -1,77 +1,62 @@
-"use client";
-
+import { Section, SectionTitle } from "@/components/landing/section";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { book, contacts, contactSection } from "./constant";
 
 export function Contact() {
   return (
-    <section className="px-4 sm:px-6 lg:px-8 py-12 lg:py-24 bg-deep-black">
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="font-display text-4xl md:text-5xl mb-12 text-primary text-center">
-            {contactSection.title}
-          </h2>
-        </motion.div>
+    <Section>
+      <div className="mx-auto max-w-4xl">
+        <SectionTitle>{contactSection.title}</SectionTitle>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+        <div className="grid gap-8 md:grid-cols-2">
+          <Card className="h-full border-border bg-card">
+            <CardHeader>
+              <CardTitle className="font-display text-2xl text-primary">
+                {contacts.title}
+              </CardTitle>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              {contacts.contacts.map(({ icon: Icon, label, href }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-3 text-muted-foreground"
+                >
+                  <Icon className="h-5 w-5 text-primary" />
+                  {href ? (
+                    <a href={href} className="transition-colors hover:text-primary">
+                      {label}
+                    </a>
+                  ) : (
+                    <span>{label}</span>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          {/* The whole card is the link */}
+          <Card
+            asChild
+            className="block h-full border-border bg-card transition-colors hover:border-primary focus-visible:border-primary focus-visible:outline-none"
           >
-            <Card className="border-border bg-card hover:border-primary h-full">
+            <Link href={book.button.href}>
               <CardHeader>
                 <CardTitle className="font-display text-2xl text-primary">
-                  {contacts.title}
+                  {book.title}
                 </CardTitle>
               </CardHeader>
-
-              <CardContent className="space-y-4">
-                {contacts.contacts.map((contact, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center gap-3 text-muted-foreground"
-                  >
-                    <contact.icon className="w-5 h-5 text-primary" />
-                    <span>{contact.label}</span>
-                  </div>
-                ))}
+              <CardContent>
+                <div className="flex gap-3 text-muted-foreground">
+                  <book.icon className="h-8 w-8 shrink-0 text-primary" />
+                  <span>{book.button.label}</span>
+                </div>
               </CardContent>
-            </Card>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <Card
-              className="border-border bg-card hover:border-primary h-full"
-              asChild
-            >
-              <Link href={book.button.href}>
-                <CardHeader>
-                  <CardTitle className="font-display text-2xl text-primary">
-                    {book.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="flex gap-3 text-muted-foreground">
-                    <book.icon className="w-8 h-8 text-primary" />
-                    <span>{book.button.label}</span>
-                  </div>
-                </CardContent>
-              </Link>
-            </Card>
-          </motion.div>
+            </Link>
+          </Card>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

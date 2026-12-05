@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mocking by Jay
 
-## Getting Started
+Website for an independent record label. A landing page presents the artists, with a playable track for each, and two booking forms: one for booking an artist, one for booking studio time.
 
-First, run the development server:
+Built with Next.js (App Router), React 19, Tailwind CSS 4, react-hook-form + Zod, and Resend for email.
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in the values
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script              | What it does                    |
+| ------------------- | ------------------------------- |
+| `npm run dev`       | Start the dev server            |
+| `npm run build`     | Production build                |
+| `npm run lint`      | Run ESLint                      |
+| `npm run typecheck` | Run the TypeScript compiler     |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Variable             | Required | Purpose                                                              |
+| -------------------- | -------- | -------------------------------------------------------------------- |
+| `RESEND_API_KEY`     | Yes      | Resend API key used to send booking emails                           |
+| `BOOKING_EMAIL_TO`   | Yes      | Inbox that receives artist booking requests                          |
+| `BOOKING_EMAIL_FROM` | No       | Sender address. Defaults to `onboarding@resend.dev`, Resend's shared test sender. Use an address on a verified domain in production. |
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+app/                  Routes and metadata. Pages stay thin and compose components.
+components/
+  landing/<section>/  One folder per landing section: component, constant (copy and data), type
+  booking/            Booking forms, each with its own schema; booking-shell.tsx is the shared page frame
+  form/               Reusable react-hook-form fields (text, textarea, select, date, checkbox)
+  layout/             Header and footer
+  motion/             Reveal, the scroll-in animation
+  ui/                 shadcn/ui primitives
+constants/            Site-wide copy and nav links
+hooks/                Shared hooks
+lib/                  Utilities and the Resend client
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Conventions
 
-## Deploy on Vercel
+- Page copy and data live in each section's `constant.ts`, so wording changes don't touch markup.
+- Form fields take a `name` and read the form from `<Form>`, so no `control` prop is passed around.
+- Components are server components unless they need state or browser APIs. Animation goes through `Reveal` so sections stay on the server.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Booking flow
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The artist form validates in the browser with Zod, then calls the `submitArtistBooking` server action (`components/booking/artist/action.ts`), which validates again and emails the request through Resend. The visitor's email is set as the reply-to address.
+
+The studio form validates and shows a confirmation, but does not send anything yet.

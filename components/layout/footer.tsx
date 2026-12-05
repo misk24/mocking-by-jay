@@ -1,56 +1,33 @@
-"use client";
-
+import { SocialIcon } from "@/components/social-icon";
 import { copy, footSub, logo, socials } from "@/constants/constant";
-import { Icon } from "@iconify/react";
-import { motion } from "framer-motion";
 
 export function Footer() {
   return (
-    <footer className="bg-deep-black border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
-          {/* Brand */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center sm:text-left"
-          >
-            <h2 className="text-2xl font-display text-foreground uppercase mb-2">
-              {logo}
-            </h2>
-            <p className="text-sm text-muted-foreground">{footSub}</p>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex gap-6"
-          >
-            {socials.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                className="text-muted-foreground hover:text-primary transition-color"
-                aria-label={item.label}
-              >
-                <Icon icon={`simple-icons:${item.icon}`} className="w-6 h-6" />
-              </a>
-            ))}
-          </motion.div>
-
-          {/* Copyright */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-center sm:text-right text-sm text-muted-foreground"
-          >
-            © {new Date().getFullYear()} {copy}
-          </motion.div>
+    <footer className="border-t border-border bg-deep-black">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-12 sm:flex-row sm:px-6 lg:px-8">
+        <div className="text-center sm:text-left">
+          <p className="mb-2 font-display text-2xl text-foreground uppercase">
+            {logo}
+          </p>
+          <p className="text-sm text-muted-foreground">{footSub}</p>
         </div>
+
+        <nav aria-label="Social media" className="flex gap-6">
+          {socials.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              aria-label={item.label}
+              className="text-muted-foreground transition-colors hover:text-primary"
+            >
+              <SocialIcon name={item.icon} className="h-6 w-6" />
+            </a>
+          ))}
+        </nav>
+
+        <p className="text-center text-sm text-muted-foreground sm:text-right">
+          © {new Date().getFullYear()} {copy}
+        </p>
       </div>
     </footer>
   );

@@ -8,7 +8,7 @@ const Card = React.forwardRef<
 >(({ className, asChild, ...props }, ref) => {
   const Comp = asChild ? Slot : "div";
   return (
-    <div
+    <Comp
       ref={ref}
       className={cn(
         "rounded-lg border bg-card text-card-foreground shadow-sm",

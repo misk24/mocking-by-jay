@@ -19,7 +19,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         hero: "bg-primary text-primary-foreground shadow-red-glow hover:shadow-elevated hover:scale-105 transition-all duration-300 font-bold uppercase tracking-wider",
         urban:
-          "bg-card text-foreground border border-border hover:border-primary hover:bg-card/80 transition-smooth",
+          "bg-card text-foreground border border-border hover:border-primary hover:bg-card/80",
       },
       size: {
         default: "h-10 px-4 py-2",

@@ -1,0 +1,7 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit",
+    "source.fixAll.prettier": "explicit"
+  },
+  "editor.formatOnSave": true
+}

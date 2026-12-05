@@ -1,57 +1,47 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import heroImage from "@/public/images/hero-studio.jpg";
+import Image from "next/image";
 import Link from "next/link";
 import { heroSection } from "./constant";
 
 export function Hero() {
   return (
-    <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 sm:pt-20"
-      style={{
-        backgroundImage: `linear-gradient(to bottom, rgba(12, 10, 10, 0.7), rgba(12, 10, 10, 0.9)), url(/images/hero-studio.jpg)`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    >
+    <section className="relative flex min-h-svh items-center justify-center overflow-hidden pt-16 sm:pt-20">
+      {/* next/image resizes the photo and preloads it, which the old CSS background did not */}
+      <Image
+        src={heroImage}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-linear-to-b from-[#0c0a0a]/70 to-[#0c0a0a]/90" />
       <div className="absolute inset-0 bg-gradient-hero opacity-80" />
 
-      <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        {/* Logo/Brand */}
-        <motion.div
-          initial={{ opacity: 0, y: -24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mb-8"
-        >
-          <h1 className="text-7xl sm:text-8xl md:text-9xl font-display text-foreground mb-4 tracking-tight uppercase">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="animate-rise mb-8">
+          <h1 className="mb-4 font-display text-7xl tracking-tight text-foreground uppercase sm:text-8xl md:text-9xl">
             {heroSection.title}
           </h1>
 
-          <div className="h-1 w-32 bg-primary mx-auto mb-6" />
+          <div className="mx-auto mb-6 h-1 w-32 bg-primary" />
 
-          <p className="text-xl sm:text-2xl text-muted-foreground uppercase tracking-widest">
+          <p className="text-xl tracking-widest text-muted-foreground uppercase sm:text-2xl">
             {heroSection.sub}
           </p>
-        </motion.div>
+        </div>
 
-        {/* Primary CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mt-12"
-        >
+        <div className="animate-rise mt-12 [--rise-delay:150ms]">
           <Button
             variant="hero"
             size="xl"
-            className="text-xl sm:text-2xl py-8 px-16"
+            className="px-16 py-8 text-xl sm:text-2xl"
             asChild
           >
             <Link href={heroSection.cta.href}>{heroSection.cta.label}</Link>
           </Button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

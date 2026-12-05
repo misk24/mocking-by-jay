@@ -10,6 +10,7 @@ export interface ContactProps {
   contacts: {
     icon: LucideIcon;
     label: string;
+    href?: string;
   }[];
 }
 

@@ -1,45 +1,8 @@
-interface CheckboxOption {
-  id: string;
-  label: string;
-  rate: string;
-}
-
-interface Option {
-  label: string;
-  value: string;
-}
+export type SocialId = "ig" | "x" | "spot" | "yt";
 
 export interface ButtonProps {
   label: string;
   href: string;
-}
-
-export interface CheckboxFieldProps {
-  control: any;
-  name: string;
-  label: string;
-  options: CheckboxOption[];
-}
-
-export interface DateFieldProps {
-  control: any;
-  name: string;
-  label: string;
-  placeholder?: string;
-}
-
-export interface NavigationProps {
-  label: string;
-  href: string;
-}
-
-export interface SelectFieldProps {
-  control: any;
-  name: string;
-  label: string;
-  options: Option[];
-  placeholder?: string;
-  disabled?: boolean;
 }
 
 export interface SocialProps {
@@ -49,20 +12,31 @@ export interface SocialProps {
   href: string;
 }
 
-export interface TextareaFieldProps {
-  control: any;
+// Form fields read their form from <Form>, so they only need a field name.
+interface FieldProps {
   name: string;
   label: string;
-  placeholder?: string;
-  minHeight?: string;
 }
 
-export interface TextFieldProps {
-  control: any;
-  name: string;
-  label: string;
+export interface TextFieldProps extends FieldProps {
   placeholder?: string;
   type?: string;
 }
 
-export type SocialId = "ig" | "x" | "spot" | "yt";
+export interface TextareaFieldProps extends FieldProps {
+  placeholder?: string;
+}
+
+export interface DateFieldProps extends FieldProps {
+  placeholder?: string;
+}
+
+export interface SelectFieldProps extends FieldProps {
+  options: { label: string; value: string }[];
+  placeholder?: string;
+  disabled?: boolean;
+}
+
+export interface CheckboxFieldProps extends FieldProps {
+  options: { id: string; label: string; rate: string }[];
+}

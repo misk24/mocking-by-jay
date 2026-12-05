@@ -12,5 +12,5 @@ export const eventTypes: EventType[] = [
 
 export const artistOption: ArtistOption[] = artists.map((artist) => ({
   label: artist.name,
-  value: String(artist.slug),
+  value: artist.slug,
 }));

@@ -6,35 +6,20 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { TextFieldProps } from "@/types/type";
+import type { TextFieldProps } from "@/types/type";
 
-export function TextField({
-  control,
-  name,
-  label,
-  placeholder = "",
-  type,
-}: TextFieldProps) {
-  let defaultType = "text";
-
-  if (!type) {
-    if (name.toLowerCase().includes("email")) defaultType = "email";
-  }
+export function TextField({ name, label, placeholder, type }: TextFieldProps) {
+  const inputType =
+    type ?? (name.toLowerCase().includes("email") ? "email" : "text");
 
   return (
     <FormField
-      control={control}
       name={name}
       render={({ field }) => (
         <FormItem>
           <FormLabel>{label}</FormLabel>
-
           <FormControl>
-            <Input
-              {...field}
-              type={type || defaultType}
-              placeholder={placeholder}
-            />
+            <Input {...field} type={inputType} placeholder={placeholder} />
           </FormControl>
           <FormMessage />
         </FormItem>

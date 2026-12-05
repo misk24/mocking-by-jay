@@ -1,2 +1,2 @@
-export { BookStudio } from "./book-studio";
+export { StudioBookingForm } from "./studio-booking-form";
 

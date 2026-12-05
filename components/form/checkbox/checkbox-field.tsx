@@ -6,17 +6,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { CheckboxFieldProps } from "@/types/type";
+import type { CheckboxFieldProps } from "@/types/type";
 
-export function CheckboxField({
-  control,
-  name,
-  label,
-  options,
-}: CheckboxFieldProps) {
+export function CheckboxField({ name, label, options }: CheckboxFieldProps) {
   return (
     <FormField
-      control={control}
       name={name}
       render={() => (
         <FormItem>
@@ -26,42 +20,38 @@ export function CheckboxField({
             {options.map((opt) => (
               <FormField
                 key={opt.id}
-                control={control}
                 name={name}
                 render={({ field }) => {
+                  const selected: string[] = field.value ?? [];
+
                   return (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 border border-border rounded-md p-4 hover:border-primary transition-smooth">
+                    <FormItem className="flex items-start gap-3 space-y-0 rounded-md border border-border p-4 transition-colors hover:border-primary">
                       <FormControl>
                         <Checkbox
-                          checked={field.value?.includes(opt.id)}
-                          onCheckedChange={(checked) => {
-                            return checked
-                              ? field.onChange([...field.value, opt.id])
-                              : field.onChange(
-                                field.value?.filter(
-                                  (value: string) => value !== opt.id,
-                                ),
-                              );
-                          }}
+                          checked={selected.includes(opt.id)}
+                          onCheckedChange={(checked) =>
+                            field.onChange(
+                              checked
+                                ? [...selected, opt.id]
+                                : selected.filter((id) => id !== opt.id),
+                            )
+                          }
                         />
                       </FormControl>
 
                       <div className="flex-1">
-                        <FormLabel className="text-sm font-normal cursor-pointer">
+                        <FormLabel className="cursor-pointer text-sm font-normal">
                           {opt.label}
                         </FormLabel>
-                        {opt.rate && (
-                          <p className="text-xs text-primary">{opt.rate}</p>
-                        )}
-                        ;
+                        <p className="text-xs text-primary">{opt.rate}</p>
                       </div>
                     </FormItem>
                   );
                 }}
               />
             ))}
-            ;
           </div>
+
           <FormMessage />
         </FormItem>
       )}

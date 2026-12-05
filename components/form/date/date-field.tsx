@@ -12,52 +12,52 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { DateFieldProps } from "@/types/type";
+import { cn } from "@/lib/utils";
+import type { DateFieldProps } from "@/types/type";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 
 export function DateField({
-  control,
   name,
   label,
   placeholder = "Pick a date",
 }: DateFieldProps) {
   return (
     <FormField
-      control={control}
       name={name}
       render={({ field }) => (
         <FormItem>
           <FormLabel>{label}</FormLabel>
-
-          <FormControl>
-            <Popover>
-              <PopoverTrigger asChild>
+          <Popover>
+            <PopoverTrigger asChild>
+              <FormControl>
+                {/* type="button": a default submit button here would submit the form when the picker opens */}
                 <Button
+                  type="button"
                   variant="outline"
-                  className="w-full justify-between hover:bg-transparent text-muted-foreground hover:text-muted-foreground font-normal"
+                  className={cn(
+                    "w-full justify-between font-normal hover:bg-transparent",
+                    field.value
+                      ? "text-foreground hover:text-foreground"
+                      : "text-muted-foreground hover:text-muted-foreground",
+                  )}
                 >
-                  {field.value
-                    ? format(new Date(field.value), "PPP")
-                    : placeholder}
+                  {field.value ? format(field.value, "PPP") : placeholder}
                   <CalendarIcon className="h-4 w-4 opacity-50" />
                 </Button>
-              </PopoverTrigger>
-
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={field.value}
-                  onSelect={field.onChange}
-                  disabled={(date) =>
-                    date < new Date() || date < new Date("1900-01-01")
-                  }
-                  autoFocus
-                  className="p-3 pointer-events-auto"
-                />
-              </PopoverContent>
-            </Popover>
-          </FormControl>
+              </FormControl>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar
+                mode="single"
+                selected={field.value}
+                onSelect={field.onChange}
+                disabled={(date) => date <= new Date()}
+                autoFocus
+                className="p-3 pointer-events-auto"
+              />
+            </PopoverContent>
+          </Popover>
           <FormMessage />
         </FormItem>
       )}
