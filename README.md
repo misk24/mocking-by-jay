@@ -53,6 +53,4 @@ lib/                  Utilities and the Resend client
 
 ## Booking flow
 
-The artist form validates in the browser with Zod, then calls the `submitArtistBooking` server action (`components/booking/artist/action.ts`), which validates again and emails the request through Resend. The visitor's email is set as the reply-to address.
-
-The studio form validates and shows a confirmation, but does not send anything yet.
+Both forms validate in the browser with Zod, then call a server action (`submitArtistBooking`, `submitStudioBooking`) that validates again and emails the request through Resend via `lib/booking-email.ts`. The visitor's email is set as the reply-to address.

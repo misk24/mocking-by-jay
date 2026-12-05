@@ -9,12 +9,16 @@ import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
+import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { submitStudioBooking } from "./action";
 import { equipments, timeSlots } from "./constant";
 import { StudioBookingFormValues, studioBookingSchema } from "./schema";
 
 export function StudioBookingForm() {
+  const [isPending, startTransition] = useTransition();
+
   const form = useForm<StudioBookingFormValues>({
     resolver: zodResolver(studioBookingSchema),
     defaultValues: {
@@ -27,12 +31,26 @@ export function StudioBookingForm() {
     },
   });
 
-  function onSubmit(values: StudioBookingFormValues) {
-    // shortcut: nothing is sent anywhere yet, so this only shows the toast. Add a server action like the artist form's before launch.
-    toast.success("Booking request submitted!", {
-      description: `We've received your studio booking for ${format(values.date, "PPP")} at ${values.time}. We'll contact you within 24 hours.`,
+  function onSubmit({ date, ...values }: StudioBookingFormValues) {
+    startTransition(async () => {
+      try {
+        const result = await submitStudioBooking({
+          ...values,
+          date: format(date, "yyyy-MM-dd"),
+        });
+
+        if (result.status === "success") {
+          toast.success("Booking request submitted!", {
+            description: `We've received your studio booking for ${format(date, "PPP")} at ${values.time}. We'll contact you within 24 hours.`,
+          });
+          form.reset();
+        } else {
+          toast.error(result.message);
+        }
+      } catch {
+        toast.error("Failed to send booking");
+      }
     });
-    form.reset();
   }
 
   return (
@@ -72,8 +90,14 @@ export function StudioBookingForm() {
           placeholder="Tell us about your project, special requirements, or any questions..."
         />
 
-        <Button type="submit" variant="hero" size="xl" className="w-full">
-          Submit Booking Request
+        <Button
+          type="submit"
+          variant="hero"
+          size="xl"
+          className="w-full"
+          disabled={isPending}
+        >
+          {isPending ? "Submitting..." : "Submit Booking Request"}
         </Button>
       </form>
     </Form>
